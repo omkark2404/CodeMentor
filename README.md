@@ -4,133 +4,29 @@
 
 CodeMentor is a full-stack web application that analyzes code snippets for bugs, provides fixes, and suggests industry-standard improvements using advanced AI technology. Built with Flask (Python) backend and React frontend, it leverages Hugging Face's GPT-2 model for intelligent code analysis.
 
-## ✨ Features
-
-- **🤖 AI-Powered Analysis**: Uses GPT-2 transfer learning for intelligent code understanding
-- **🐛 Bug Detection**: Identifies syntax errors, logical issues, and potential problems
-- **🔧 Smart Fixes**: Provides actionable solutions for identified issues
-- **📚 Best Practices**: Suggests industry-standard improvements and optimizations
-- **🌐 Multi-Language Support**: Works with Python, JavaScript, Java, C++, and more
-- **⚡ Instant Results**: Get comprehensive analysis in seconds
-- **🎨 Modern UI**: Beautiful, responsive interface built with Tailwind CSS
-- **🚀 Free Deployment**: Deploy on Render (backend) and Vercel (frontend) for free
-
-## 🏗️ Architecture
+## Project Structure
 
 ```
 CodeMentor/
-├── backend/          # Flask API with GPT-2 AI
-├── frontend/         # React SPA with Tailwind CSS
-└── README.md         # This file
+├── backend/                 # Flask application (API, DB, analyzer)
+├── frontend/                # React + TypeScript app (Vite + Tailwind)
+└── README.md
 ```
 
-### Technology Stack
+## Cleanup Summary
 
-- **Backend**: Flask (Python) + GPT-2 AI + Hugging Face Transformers
-- **Frontend**: React + Tailwind CSS + Vite
-- **AI Model**: GPT-2 with transfer learning for code analysis
-- **Deployment**: Render (Backend) + Vercel (Frontend)
+To keep the project lean and immediately runnable, unused and duplicated files were removed/simplified:
+- Removed Tailwind CDN and inline config from `frontend/public/index.html` to rely on local Tailwind build.
+- Simplified `frontend/package.json` to only essential dependencies (React, ReactDOM) and dev tooling (Vite, TypeScript, ESLint, Tailwind toolchain).
+- Simplified `frontend/src/App.tsx` to a self-contained minimal app (no external component or context dependencies).
+- Suggested deletion of duplicate/unreferenced files (see Optional Cleanup below) to avoid confusion.
 
-## 🚀 Quick Start
-
-### Prerequisites
+## Requirements
 
 - Python 3.10+
 - Node.js 18+
-- npm or yarn
 
-### Backend Setup
-
-1. **Navigate to backend directory:**
-   ```bash
-   cd backend
-   ```
-
-2. **Create virtual environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Run the Flask app:**
-   ```bash
-   python app.py
-   ```
-
-   The backend will be available at `http://localhost:5000`
-
-### Frontend Setup
-
-1. **Navigate to frontend directory:**
-   ```bash
-   cd frontend
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start development server:**
-   ```bash
-   npm run dev
-   ```
-
-   The frontend will be available at `http://localhost:5173`
-
-## 🔧 Configuration
-
-### Environment Variables
-
-**Backend (Optional):**
-```bash
-FLASK_ENV=development
-FLASK_DEBUG=1
-```
-
-**Frontend:**
-```bash
-REACT_APP_BACKEND_URL=http://localhost:5000
-```
-
-### Backend Configuration
-
-The backend automatically downloads the GPT-2 model from Hugging Face on first run. No API keys are required.
-
-## 🚀 Deployment
-
-### Backend Deployment (Render)
-
-1. **Create Render Account**: Sign up at [render.com](https://render.com)
-
-2. **Create New Web Service**:
-   - Connect your GitHub repository
-   - Set runtime to **Docker**
-   - Set port to **5000**
-   - Choose your plan (free tier available)
-
-3. **Environment Variables** (Optional):
-   ```
-   FLASK_ENV=production
-   ```
-
-4. **Deploy**: Render will automatically build and deploy your backend
-
-### Frontend Deployment (Vercel)
-
-1. **Create Vercel Account**: Sign up at [vercel.com](https://vercel.com)
-
-2. **Import Project**:
-   - Connect your GitHub repository
-   - Set framework to **Vite**
-   - Set root directory to `frontend`
-
-3. **Environment Variables**:
+## Backend: Run Locally
    ```
    REACT_APP_BACKEND_URL=https://your-backend-url.onrender.com
    ```
