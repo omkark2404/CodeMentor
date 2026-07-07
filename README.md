@@ -1,6 +1,6 @@
-# CodeMentor 🚀
+# CodeMentor
 
-**AI-Powered Code Analysis Using GPT-2 Transfer Learning**
+AI-Powered Code Analysis Using GPT-2 Transfer Learning
 
 CodeMentor is a full-stack web application that analyzes code snippets for bugs, provides fixes, and suggests industry-standard improvements using advanced AI technology. Built with Flask (Python) backend and React frontend, it leverages Hugging Face's GPT-2 model for intelligent code analysis.
 
@@ -8,147 +8,202 @@ CodeMentor is a full-stack web application that analyzes code snippets for bugs,
 
 ```
 CodeMentor/
-├── backend/                 # Flask application (API, DB, analyzer)
-├── frontend/                # React + TypeScript app (Vite + Tailwind)
+├── backend/                  # Flask application (API, DB, analyzer)
+│   ├── __pycache__/
+│   ├── app.py                # Main Flask app
+│   ├── auth.py               # Authentication (JWT)
+│   ├── database.py           # SQLite database manager
+│   ├── analyzer.py           # GPT-2 analysis logic
+│   ├── static_analyzer.py    # Static analysis (linters, etc.)
+│   ├── websocket.py          # WebSocket namespace
+│   ├── finetune.py           # Model fine-tuning
+│   ├── dataset_generator.py  # Dataset generation for fine-tuning
+│   ├── requirements.txt      # Python dependencies
+│   ├── Dockerfile            # Docker config
+│   ├── Procfile              # Render deployment config
+│   └── test_app.py           # Backend tests
+├── frontend/                 # React + TypeScript + Vite + Tailwind
+│   ├── dist/                 # Build output
+│   ├── public/               # Public assets
+│   ├── src/
+│   │   ├── components/       # React components
+│   │   ├── contexts/         # React contexts (Auth, Theme, Analysis)
+│   │   ├── services/         # API services
+│   │   ├── types/            # TypeScript types
+│   │   ├── utils/            # Utility functions/constants
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── .env.local            # Local environment variables
+│   ├── .eslintrc.json
+│   ├── index.html
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   ├── vite.config.js
+│   └── vercel.json
+├── .gitignore
+├── codementor.db             # SQLite database (generated)
+├── codementor.log            # Application log (generated)
+├── start_dev.py              # Dev server startup script
 └── README.md
 ```
 
-## Cleanup Summary
+## Features
 
-To keep the project lean and immediately runnable, unused and duplicated files were removed/simplified:
-- Removed Tailwind CDN and inline config from `frontend/public/index.html` to rely on local Tailwind build.
-- Simplified `frontend/package.json` to only essential dependencies (React, ReactDOM) and dev tooling (Vite, TypeScript, ESLint, Tailwind toolchain).
-- Simplified `frontend/src/App.tsx` to a self-contained minimal app (no external component or context dependencies).
-- Suggested deletion of duplicate/unreferenced files (see Optional Cleanup below) to avoid confusion.
+- **Code Analysis**: Static analysis + AI-powered analysis using GPT-2
+- **Multiple Language Support**: C, C++, C#, Python, Java, JavaScript, R, Rust
+- **User Authentication**: JWT-based auth with bcrypt password hashing
+- **Analysis History**: Save and retrieve past analyses
+- **Feedback System**: Provide ratings and feedback on analyses
+- **Metrics Dashboard**: View model performance and usage statistics
+- **Real-time Analysis**: WebSocket support for progressive updates
+- **Light/Dark Theme**: Toggle between light and dark themes
 
-## Requirements
+## Getting Started
+
+### Prerequisites
 
 - Python 3.10+
 - Node.js 18+
+- npm 8+
 
-## Backend: Run Locally
-   ```
-   REACT_APP_BACKEND_URL=https://your-backend-url.onrender.com
-   ```
+### Local Development
 
-4. **Deploy**: Vercel will automatically build and deploy your frontend
+#### Option 1: Use the dev server script (Recommended)
 
-## 📁 Project Structure
+From the root directory:
 
-```
-CodeMentor/
-├── backend/
-│   ├── app.py              # Main Flask application
-│   ├── analyzer.py         # GPT-2 code analysis logic
-│   ├── requirements.txt    # Python dependencies
-│   ├── Dockerfile         # Docker configuration
-│   └── Procfile          # Render deployment config
-├── frontend/
-│   ├── public/
-│   │   └── index.html     # Main HTML file
-│   ├── src/
-│   │   ├── components/    # React components
-│   │   │   ├── CodeInput.js      # Code submission form
-│   │   │   ├── ResultsDisplay.js # Analysis results display
-│   │   │   └── Navbar.js         # Navigation component
-│   │   ├── App.js         # Main React component
-│   │   ├── App.css        # Custom styles
-│   │   └── index.js       # React entry point
-│   ├── package.json       # Node.js dependencies
-│   └── vercel.json        # Vercel deployment config
-├── README.md              # Project documentation
-└── .gitignore            # Git ignore file
+```bash
+python start_dev.py
 ```
 
-## 🔍 How It Works
+This script will:
+- Start the Flask backend on http://localhost:5000
+- Start the Vite frontend on http://localhost:5173
+- Monitor both servers and handle cleanup
+
+#### Option 2: Start services manually
+
+##### Backend Setup
+
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+
+2. (Optional) Create and activate a virtual environment:
+   - **Windows**:
+     ```bash
+     python -m venv venv
+     .\venv\Scripts\activate
+     ```
+   - **macOS/Linux**:
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
+
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Run the backend server:
+   ```bash
+   python app.py
+   ```
+
+##### Frontend Setup
+
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. (Optional) Create a `.env.local` file in `frontend/` to set backend URL (if not using default):
+   ```
+   VITE_BACKEND_URL=http://localhost:5000
+   ```
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+### Environment Variables
+
+#### Backend (Optional, defaults provided)
+- `SECRET_KEY`: Secret key for JWT signing (default: `dev_secret_key`)
+- `ALLOWED_ORIGINS`: CORS allowed origins (default: `*`)
+- `REDIS_URL`: Redis URL for rate limiting storage (default: `memory://`)
+- `DEBUG`: Enable debug mode (default: `False`)
+
+#### Frontend (Optional, defaults provided)
+- `VITE_BACKEND_URL`: Backend API URL (default: `http://localhost:5000`)
+
+## How It Works
 
 ### Code Analysis Process
 
 1. **Code Submission**: User submits code via the web interface
-2. **Backend Processing**: Flask receives the code and passes it to the analyzer
-3. **AI Analysis**: GPT-2 model analyzes the code using transfer learning
-4. **Pattern Detection**: Identifies bugs, potential issues, and improvement opportunities
-5. **Results Generation**: Creates structured analysis with bugs, fixes, and suggestions
-6. **Response**: Returns comprehensive results to the frontend
+2. **Static Analysis**: Backend runs static analysis tools (linters, syntax checkers, etc.)
+3. **AI Analysis**: If available, GPT-2 model analyzes the code using transfer learning
+4. **Results Merging**: Combines static and AI analysis results
+5. **Storage & Response**: Saves analysis to database and returns results to frontend
 
 ### AI Model Details
 
 - **Model**: GPT-2 (pre-trained on diverse text data)
-- **Transfer Learning**: Fine-tuned for code analysis tasks
-- **Analysis Types**:
-  - Syntax error detection
-  - Logical issue identification
-  - Code quality assessment
-  - Best practice suggestions
-  - Performance optimization tips
+- **Transfer Learning**: Fine-tunable for code analysis tasks (see `backend/finetune.py`)
+- **Static Analysis Tools**:
+  - Python: pylint, ast.parse
+  - JavaScript: ESLint, simple heuristics
+  - C/C++: clang-tidy, cpplint, compiler syntax checks
+  - C#: dotnet analyzers, csc
+  - Java: Checkstyle, javac lint
+  - R: lintr, bracket balance check
+  - Rust: cargo clippy, rustc
 
-## 🧪 Testing
+## API Endpoints
 
-### Backend Testing
+### Health & Status
+- `GET /api/v1/health`: Comprehensive health check (DB + model)
+- `GET /health`: Simple health check
+- `GET /api/model-status`: Detailed model status
 
-```bash
-cd backend
-python -m pytest tests/  # If tests are implemented
-```
+### Authentication
+- `POST /api/v1/register`: Register a new user
+- `POST /api/v1/login`: User login (returns JWT token)
 
-### Frontend Testing
+### Analysis
+- `POST /api/v1/analyze`: Analyze code (requires auth)
+- `GET /api/v1/history`: Get user's analysis history (requires auth, paginated)
+- `POST /api/v1/feedback`: Submit feedback on an analysis (requires auth)
+- `GET /api/v1/metrics`: Get model metrics
 
-```bash
-cd frontend
-npm test  # If tests are implemented
-```
+## Deployment
 
-## 🔒 Security Features
+### Backend (Render)
+- Use the `backend/Dockerfile` or `Procfile` for Render deployment
+- Set environment variables in Render dashboard
 
-- **Input Validation**: All code inputs are validated and sanitized
-- **CORS Protection**: Configured for secure cross-origin requests
-- **Error Handling**: Comprehensive error handling without exposing sensitive information
-- **Rate Limiting**: Built-in protection against abuse (can be enhanced)
+### Frontend (Vercel)
+- Connect your repo to Vercel, it will auto-deploy
+- Set `VITE_BACKEND_URL` in Vercel environment variables
 
-## 🚧 Limitations & Considerations
+## License
 
-- **Model Size**: GPT-2 model requires significant memory (~500MB)
-- **Analysis Depth**: Focuses on structural and pattern-based analysis
-- **Language Support**: Primarily optimized for Python, with basic support for other languages
-- **Performance**: First analysis may be slower due to model loading
+MIT License - see LICENSE file for details (if applicable)
 
-## 🤝 Contributing
+## Acknowledgments
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Hugging Face**: For providing the GPT-2 model and transformers library
-- **Flask**: For the robust Python web framework
-- **React**: For the powerful frontend library
-- **Tailwind CSS**: For the beautiful utility-first CSS framework
-- **Render & Vercel**: For free hosting services
-
-## 📞 Support
-
-- **Issues**: Create an issue on GitHub
-- **Discussions**: Use GitHub Discussions for questions
-- **Documentation**: Check the code comments and this README
-
-## 🔮 Future Enhancements
-
-- [ ] Support for more programming languages
-- [ ] Advanced code optimization suggestions
-- [ ] Integration with IDEs and code editors
-- [ ] Custom model training capabilities
-- [ ] Real-time collaborative analysis
-- [ ] Code review workflow integration
-
----
-
-**Built with ❤️ using React, Flask, and GPT-2 AI technology**
-
-*CodeMentor - Your AI-powered coding companion* 
+- Hugging Face for transformers library
+- Flask & React communities
+- Tailwind CSS
+- Render & Vercel for hosting
