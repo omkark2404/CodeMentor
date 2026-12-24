@@ -1,11 +1,21 @@
 import os
+import secrets
+import logging
 import jwt
 from flask_bcrypt import Bcrypt
 import database
 from datetime import datetime, timedelta, timezone
 
 bcrypt = Bcrypt()
-SECRET_KEY = os.getenv('SECRET_KEY', 'dev_secret_key')
+SECRET_KEY = os.getenv('SECRET_KEY')
+if not SECRET_KEY:
+    # Local development only: an ephemeral key means tokens stop working on
+    # restart. Set SECRET_KEY in the environment for any real deployment.
+    SECRET_KEY = secrets.token_hex(32)
+    logging.getLogger(__name__).warning(
+        'SECRET_KEY not set; using an ephemeral development key. '
+        'Set SECRET_KEY in the environment before deploying.'
+    )
 
 def register(username, password):
     hashed_pw = bcrypt.generate_password_hash(password).decode('utf-8')

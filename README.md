@@ -1,15 +1,20 @@
 # CodeMentor
 
-AI-Powered Code Analysis Using GPT-2 Transfer Learning
+A full-stack prototype for reviewing code snippets: static analysis is the
+working core, with an optional GPT-2 experiment on top.
 
-CodeMentor is a full-stack web application that analyzes code snippets for bugs, provides fixes, and suggests industry-standard improvements using advanced AI technology. Built with Flask (Python) backend and React frontend, it leverages Hugging Face's GPT-2 model for intelligent code analysis.
+CodeMentor is a Flask (Python) + React/TypeScript web app. It runs static
+checks on submitted snippets, stores analysis history per user, and — when a
+model is available — adds generated commentary from GPT-2. Be aware of the
+limits: base GPT-2 is a general text model, not a code model, and no
+fine-tuned checkpoint is committed to this repository, so the AI output is
+experimental and should not be treated as a reliable code review.
 
 ## Project Structure
 
 ```
 CodeMentor/
 ├── backend/                  # Flask application (API, DB, analyzer)
-│   ├── __pycache__/
 │   ├── app.py                # Main Flask app
 │   ├── auth.py               # Authentication (JWT)
 │   ├── database.py           # SQLite database manager
@@ -23,7 +28,6 @@ CodeMentor/
 │   ├── Procfile              # Render deployment config
 │   └── test_app.py           # Backend tests
 ├── frontend/                 # React + TypeScript + Vite + Tailwind
-│   ├── dist/                 # Build output
 │   ├── public/               # Public assets
 │   ├── src/
 │   │   ├── components/       # React components
@@ -34,7 +38,6 @@ CodeMentor/
 │   │   ├── App.tsx
 │   │   ├── index.css
 │   │   └── main.tsx
-│   ├── .env.local            # Local environment variables
 │   ├── .eslintrc.json
 │   ├── index.html
 │   ├── package.json
@@ -43,8 +46,6 @@ CodeMentor/
 │   ├── vite.config.js
 │   └── vercel.json
 ├── .gitignore
-├── codementor.db             # SQLite database (generated)
-├── codementor.log            # Application log (generated)
 ├── start_dev.py              # Dev server startup script
 └── README.md
 ```
@@ -139,8 +140,8 @@ This script will:
 ### Environment Variables
 
 #### Backend (Optional, defaults provided)
-- `SECRET_KEY`: Secret key for JWT signing (default: `dev_secret_key`)
-- `ALLOWED_ORIGINS`: CORS allowed origins (default: `*`)
+- `SECRET_KEY`: Secret key for JWT signing. **Required for any deployment**; if unset, an ephemeral development key is generated and tokens stop working on restart (see `backend/.env.example`)
+- `ALLOWED_ORIGINS`: Comma-separated CORS allowed origins (default: `http://localhost:5173`; set this to your frontend URL when deploying)
 - `REDIS_URL`: Redis URL for rate limiting storage (default: `memory://`)
 - `DEBUG`: Enable debug mode (default: `False`)
 
@@ -187,6 +188,14 @@ This script will:
 - `POST /api/v1/feedback`: Submit feedback on an analysis (requires auth)
 - `GET /api/v1/metrics`: Get model metrics
 
+## Limitations
+
+- Prototype: SQLite storage, single-process Flask backend.
+- GPT-2 commentary is experimental (see the note at the top); static analysis
+  results are the dependable part.
+- Generated files (database, logs, `node_modules/`, `.env.local`) must not be
+  committed; `.gitignore` covers them.
+
 ## Deployment
 
 ### Backend (Render)
@@ -199,7 +208,7 @@ This script will:
 
 ## License
 
-MIT License - see LICENSE file for details (if applicable)
+No license file is currently included in this repository, so no reuse rights are granted by default. (An earlier version of this README mentioned MIT without a LICENSE file; that claim has been removed until the owner adds one.)
 
 ## Acknowledgments
 
