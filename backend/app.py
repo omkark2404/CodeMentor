@@ -52,10 +52,11 @@ class FeedbackSchema(Schema):
 
 # Initialize Flask app
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev_secret_key')
+app.config['SECRET_KEY'] = auth.SECRET_KEY  # single source: backend/auth.py
 
 # CORS configuration
-CORS(app, origins=os.getenv('ALLOWED_ORIGINS', '*').split(','))
+ALLOWED_ORIGINS = os.getenv('ALLOWED_ORIGINS', 'http://localhost:5173').split(',')
+CORS(app, origins=ALLOWED_ORIGINS)
 
 # Rate limiting
 limiter = Limiter(
@@ -66,7 +67,7 @@ limiter = Limiter(
 )
 
 # WebSocket
-socketio = SocketIO(app, cors_allowed_origins="*")
+socketio = SocketIO(app, cors_allowed_origins=ALLOWED_ORIGINS)
 
 # Request middleware
 @app.before_request
