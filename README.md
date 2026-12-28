@@ -210,7 +210,7 @@ This script will:
 
 ## License
 
-No license file is currently included in this repository, so no reuse rights are granted by default. (An earlier version of this README mentioned MIT without a LICENSE file; that claim has been removed until the owner adds one.)
+MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgments
 
