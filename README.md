@@ -1,5 +1,7 @@
 # CodeMentor
 
+[![CI](https://github.com/omkark2404/CodeMentor/actions/workflows/ci.yml/badge.svg)](https://github.com/omkark2404/CodeMentor/actions/workflows/ci.yml)
+
 A full-stack prototype for reviewing code snippets: static analysis is the
 working core, with an optional GPT-2 experiment on top.
 
