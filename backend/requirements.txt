@@ -3,7 +3,7 @@ flask-cors==4.0.1
 flask-socketio==5.7.3
 flask-limiter==3.12
 marshmallow==3.21.3
-eventlet==0.36.1
+eventlet==0.41.4
 PyJWT==2.15.1
 flask-bcrypt==1.0.1
 transformers==4.44.2
